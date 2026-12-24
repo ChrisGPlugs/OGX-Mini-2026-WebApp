@@ -1,0 +1,76 @@
+name: Validate and deploy NeoPixel WebApp
+
+on:
+  push:
+    branches: [ChrisGPlugs-NeoPixel-Settings]
+  pull_request:
+    branches: [ChrisGPlugs-NeoPixel-Settings]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: WebApp tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Run RGB protocol and UI tests
+        run: node --test tests/*.test.mjs
+      - name: Check out companion firmware contract
+        uses: actions/checkout@v4
+        with:
+          repository: ChrisGPlugs/OGX-Mini-2026
+          ref: ChrisGPlugs-NeoPixel-PicoW
+          path: companion-firmware
+          sparse-checkout: Firmware/RP2040/tests/contract
+          persist-credentials: false
+      - name: Verify shared RGB protocol contract
+        run: diff -u companion-firmware/Firmware/RP2040/tests/contract/rgb_webapp_contract.json tests/contract/rgb_webapp_contract.json
+
+  deploy:
+    name: Deploy WebApp
+    needs: test
+    if: github.ref == 'refs/heads/ChrisGPlugs-NeoPixel-Settings' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Stage static site
+        run: |
+          set -euo pipefail
+          mkdir site
+          git archive HEAD | tar -x -C site
+          rm -rf site/.github site/tests
+          test -s site/index.html
+          test -s site/index.js
+          test -s site/style.css
+          test -s site/modules/rgbProtocol.js
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
