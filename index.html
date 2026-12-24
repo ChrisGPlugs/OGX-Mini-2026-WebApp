@@ -213,6 +213,37 @@
                 </div>
             </div>
 
+            <section id="rgbPanel" class="rgbPanel hidden" aria-labelledby="rgbTitle">
+                <div class="separator"></div>
+                <h3 id="rgbTitle">Status LED Settings</h3>
+                <p id="rgbDevice" class="rgbDevice"></p>
+                <label class="rgbCheck"><input type="checkbox" id="rgbEnabled"> Enable RGB status LED</label>
+                <div class="rgbRow"><label for="rgbColour">Status colour</label>
+                    <div><input type="color" id="rgbColour" value="#0000ff">
+                    <input type="text" maxlength="7" id="rgbHex" aria-label="RGB hex colour" value="#0000ff"></div>
+                </div>
+                <div class="rgbRow"><label for="rgbConnected">Connected brightness</label>
+                    <div><input type="range" id="rgbConnected" min="1" max="100" value="25"> <output id="rgbConnectedValue">25%</output></div>
+                </div>
+                <div class="rgbRow"><label for="rgbSearch">Search brightness</label>
+                    <div><input type="range" id="rgbSearch" min="1" max="100" value="50"> <output id="rgbSearchValue">50%</output></div>
+                </div>
+                <label class="rgbCheck"><input type="checkbox" id="rgbHeartbeat"> Enable reduced-activity heartbeat</label>
+                <div class="rgbRow"><label for="rgbIdle">Heartbeat brightness</label>
+                    <div><input type="range" id="rgbIdle" min="1" max="25" value="5"> <output id="rgbIdleValue">5%</output></div>
+                </div>
+                <div class="rgbRow"><label for="rgbInterval">Heartbeat interval (seconds)</label>
+                    <input type="number" id="rgbInterval" min="1" max="10" step="1" value="3">
+                </div>
+                <div class="rgbActions">
+                    <button class="controlsButton" id="rgbPreview">Preview</button>
+                    <button class="controlsButton" id="rgbSave">Save LED settings</button>
+                    <button class="controlsButton" id="rgbReload">Reload</button>
+                    <button class="controlsButton" id="rgbDefaults">Load defaults</button>
+                </div>
+                <p id="rgbStatus" role="status" aria-live="polite">Changes are not persisted until you save.</p>
+            </section>
+
             <div class="togglePanelControl hidden" id="diagnosticsControl">
                 <div class="header">
                     <h3>Diagnostics</h3>

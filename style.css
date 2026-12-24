@@ -297,3 +297,17 @@ select:disabled {
     padding: 4px 8px;
     border-bottom: 1px solid rgba(127, 127, 127, 0.3);
 }
+
+/* RGB settings extension */
+.rgbPanel { margin: 16px 0; }
+.rgbPanel.hidden { display: none; }
+.rgbDevice { color: #58616a; font-size: .9em; }
+.rgbRow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 12px 0; }
+.rgbRow > div { display: flex; align-items: center; gap: 8px; }
+.rgbRow input[type=color] { width: 54px; height: 32px; }
+.rgbRow input[type=text] { width: 85px; padding: 5px; }
+.rgbRow input[type=number] { width: 60px; padding: 5px; }
+.rgbRow output { min-width: 42px; text-align: right; }
+.rgbCheck { display: block; margin: 12px 0; }
+.rgbActions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+#rgbStatus { min-height: 1.4em; font-size: .9em; }

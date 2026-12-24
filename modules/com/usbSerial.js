@@ -3,6 +3,8 @@ import { Gamepad } from "../gamepad.js";
 import { UI } from "../uiSettings.js";
 import { UserSettings } from "../userSettings.js";
 import { UIDiagnostics } from "../uiDiagnostics.js";
+import { RGB } from "../rgbProtocol.js";
+import { initRgbSettings } from "../uiRgbSettings.js";
 
 class USBManager {
     static #PACKET_LENGTH = Object.freeze(64);
@@ -19,6 +21,10 @@ class USBManager {
         GET_DIAGNOSTICS: 0x74,
         SET_GP_IN: 0x80,
         SET_GP_OUT: 0x81,
+        GET_RGB_INFO: RGB.commands.getInfo,
+        GET_RGB_SETTINGS: RGB.commands.getSettings,
+        SET_RGB_SETTINGS: RGB.commands.setSettings,
+        RGB_PREVIEW: RGB.commands.preview,
         RESP_ERROR: 0xFF
     });
 
@@ -40,6 +46,8 @@ class USBManager {
     #bufferIn = null;
     #userSettings = null;
     #diagnosticsResolve = null;
+    #rgbPending = null;
+    #commandTail = Promise.resolve();
 
     constructor() {
         this.#interface = new USBInterface();
@@ -70,7 +78,9 @@ class USBManager {
         }
     }
 
-    async saveProfile() {
+    async saveProfile() { return this.#queueCommand(() => this.#saveProfile()); }
+
+    async #saveProfile() {
         let header = this.#headerFromUi(USBManager.#PACKET_ID.SET_PROFILE_START);
         await this.#writeToDevice(
             header, 
@@ -86,7 +96,9 @@ class USBManager {
         );
     }
 
-    async getProfileById() {
+    async getProfileById() { return this.#queueCommand(() => this.#getProfileById()); }
+
+    async #getProfileById() {
         let header = this.#headerFromUi(USBManager.#PACKET_ID.GET_PROFILE_BY_ID);
         await this.#writeToDevice(
             header, 
@@ -94,7 +106,9 @@ class USBManager {
         );
     }
 
-    async getProfileByIdx() {
+    async getProfileByIdx() { return this.#queueCommand(() => this.#getProfileByIdx()); }
+
+    async #getProfileByIdx() {
         let header = this.#headerFromUi(USBManager.#PACKET_ID.GET_PROFILE_BY_IDX);
         await this.#writeToDevice(
             header, 
@@ -104,7 +118,9 @@ class USBManager {
 
     // Diagnostics report: the parsed JSON, or null after 3 s without an answer (older firmware
     // ignores the request).
-    async getDiagnostics() {
+    async getDiagnostics() { return this.#queueCommand(() => this.#getDiagnostics()); }
+
+    async #getDiagnostics() {
         const answer = new Promise((resolve) => {
             this.#diagnosticsResolve = resolve;
             setTimeout(() => {
@@ -117,6 +133,34 @@ class USBManager {
         let header = this.#headerFromUi(USBManager.#PACKET_ID.GET_DIAGNOSTICS);
         await this.#writeToDevice(header, new Uint8Array([0xFF]));
         return answer;
+    }
+
+    #queueCommand(action) {
+        const result = this.#commandTail.then(action);
+        this.#commandTail = result.catch(() => {});
+        return result;
+    }
+
+    rgbRequest(id, replyId, payload = Uint8Array.of(0)) {
+        return this.#queueCommand(async () => {
+            if (!this.#interface.isConnected()) return null;
+            let pending;
+            const answer = new Promise(resolve => {
+                pending = {replyId, resolve};
+                this.#rgbPending = pending;
+                pending.timer = setTimeout(() => {
+                    if (this.#rgbPending === pending) this.#rgbPending = null;
+                    resolve(null);
+                }, 3000);
+            });
+            try { await this.#writeToDevice(this.#headerFromUi(id), payload); }
+            catch {
+                clearTimeout(pending.timer);
+                if (this.#rgbPending === pending) this.#rgbPending = null;
+                pending.resolve(null);
+            }
+            return answer;
+        });
     }
 
     async disconnect() {
@@ -162,6 +206,13 @@ class USBManager {
     }
 
     #processPacketInData(header, bufferIn, dataLen) {
+        if (this.#rgbPending && (header.packetId === this.#rgbPending.replyId || header.packetId === RGB.commands.error)) {
+            const pending = this.#rgbPending;
+            this.#rgbPending = null;
+            clearTimeout(pending.timer);
+            pending.resolve(header.packetId === RGB.commands.error ? null : bufferIn.slice(0,dataLen));
+            return;
+        }
         switch (header.packetId) {
             case USBManager.#PACKET_ID.GET_PROFILE_BY_IDX:   
                 console.log("Received profile data.");
@@ -317,6 +368,15 @@ export const USB = {
                 max_gamepads: userSettings.maxGamepads,
             }));
             UIDiagnostics.setAvailable(true);
+
+            // Capability read only on USB. Old firmware ignores the query;
+            // leave its existing controls usable and hide the new section.
+            initRgbSettings({
+                info: () => usbManager.rgbRequest(RGB.commands.getInfo, RGB.commands.getInfo),
+                read: () => usbManager.rgbRequest(RGB.commands.getSettings, RGB.commands.getSettings),
+                save: data => usbManager.rgbRequest(RGB.commands.setSettings, RGB.commands.getSettings, data),
+                preview: data => usbManager.rgbRequest(RGB.commands.preview, RGB.commands.preview, data)
+            }).catch(error => console.warn('RGB settings unavailable:', error));
 
             UI.addCallbackDisconnect(async () => {
                 await usbManager.disconnect();
