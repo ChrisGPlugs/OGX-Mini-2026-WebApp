@@ -1,7 +1,9 @@
 # OGX-Mini-2026-WebApp
-WebApp for changing settings on your OGX-Mini ([https://github.com/MegaCadeDev/OGX-Mini-2026](Repo here)).
+WebApp for changing settings on your OGX-Mini, including the experimental NeoPixel status LED extension.
 
-Visit: ([https://megacadedev.github.io/OGX-Mini-2026-WebApp/](https://megacadedev.github.io/OGX-Mini-2026-WebApp/))
+- [Open the ChrisGPlugs NeoPixel settings WebApp](https://chrisgplugs.github.io/OGX-Mini-2026-WebApp/)
+- [Matching firmware and releases](https://github.com/ChrisGPlugs/OGX-Mini-2026/releases)
+- [Upstream MegaCadeDev WebApp](https://github.com/MegaCadeDev/OGX-Mini-2026-WebApp) ([upstream website](https://megacadedev.github.io/OGX-Mini-2026-WebApp/))
 
 ## ChrisGPlugs RGB settings (development)
 
@@ -19,8 +21,14 @@ Bluetooth configuration of RGB, per-mode colours and firmware updating for
 the DynaMight hardware are not implemented here. Do not use the inherited
 OGX-Mini Wireless updater to flash a DynaMight board.
 
-Tests: `node --test tests/rgbProtocol.test.mjs`. The contract JSON is copied
+Tests: `node --test tests/*.test.mjs` (Node.js 24). The contract JSON is copied
 from the matching firmware. Keep the two files in sync when the protocol changes.
+Both repositories compare their contract files in CI. Coordinate protocol changes
+across the two branches and rerun failed checks after both copies are updated.
+
+GitHub Actions runs the tests on pushes and pull requests to `ChrisGPlugs-NeoPixel-Settings`.
+A successful push or manual workflow run on that branch deploys the static site via
+GitHub Pages. Pull requests never publish.
 
 Original WebApp by wiredopposite, 2026 fork by MegaCadeDev. RGB WebApp feature
 inspiration and protocol/versioning approach from Felipearmat. Original MIT
