@@ -311,3 +311,19 @@ select:disabled {
 .rgbCheck { display: block; margin: 12px 0; }
 .rgbActions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 #rgbStatus { min-height: 1.4em; font-size: .9em; }
+
+/* Controller tester — uses the existing settings page palette. */
+.controllerTestPanel { border: 1px solid #d8dce0; border-radius: 6px; padding: 14px; margin: 16px 0; }
+.controllerTestHeader, .controllerBatteryRow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.controllerTestHeader h3 { margin: 0; }
+.controllerTestHint, .controllerTestProgress, #controllerBatteryStatus { margin: 8px 0; font-size: .85rem; color: #495057; }
+.controllerTestGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(76px, 1fr)); gap: 6px; }
+.controllerTestTile { background: #f4f5f6; border: 1px solid #d8dce0; border-radius: 4px; padding: 6px; min-height: 38px; text-align: center; display: flex; flex-direction: column; justify-content: center; gap: 2px; }
+.controllerTestTile small { font-size: .72rem; color: #495057; }
+.controllerTestTile.tested { background: #e9f5ed; border-color: #70b183; }
+.controllerTestTile.pressed { background: #007bff; color: #fff; border-color: #0069d9; }
+.controllerTestTile.pressed small { color: #fff; }
+.controllerBatteryRow { border-top: 1px solid #e1e4e7; padding-top: 10px; }
+.controllerBatteryRow p { margin-bottom: 0; }
+.controllerTestPanel button { border: 1px solid #b7bfc8; border-radius: 4px; padding: 6px 10px; background: #fff; color: #212529; cursor: pointer; }
+.controllerTestPanel button:disabled { opacity: .5; cursor: not-allowed; }

@@ -1,3 +1,4 @@
+import { UIControllerTest, batteryLabel } from "./uiControllerTest.js";
 /*  "Diagnostics" panel (USB). Shows what the adapter measures for
  *  each controller (identity, link, reports per second, late and lost reports, largest gap
  *  between reports, signal and channels in use), the summary of the previous session (the mode
@@ -15,7 +16,9 @@ export const UIDiagnostics = {
         }
         const refresh = async () => {
             this.setStatus("Asking the adapter...");
+            UIControllerTest.batteryLoading();
             const report = await requestFunc();
+            UIControllerTest.showBattery(report);
             if (!report) {
                 this.setStatus("No answer: the adapter's firmware is older than this panel.");
                 return null;
@@ -25,6 +28,7 @@ export const UIDiagnostics = {
             return report;
         };
         document.getElementById("button-diagRefresh").addEventListener("click", refresh);
+        document.getElementById("button-refreshBattery").addEventListener("click", refresh);
         document.getElementById("button-diagReport").addEventListener("click", async () => {
             const report = await refresh();
             const file = {
@@ -82,7 +86,7 @@ export const UIDiagnostics = {
         const wired = report.wired_controllers || [];
         if (controllers.length === 0 && wired.length === 0) {
             const cell = body.insertRow().insertCell();
-            cell.colSpan = 8;
+            cell.colSpan = 9;
             cell.textContent = "No controller connected.";
         }
         for (const c of controllers) {
@@ -114,6 +118,7 @@ export const UIDiagnostics = {
                 `${c.max_gap_ms_recent} ms`,
                 signal,
                 `${c.connected_s} s`,
+                batteryLabel(c.battery_pct),
             ]);
         }
         for (const u of wired) {
@@ -126,6 +131,7 @@ export const UIDiagnostics = {
                 `${u.max_gap_ms_recent} ms`,
                 "-",
                 `${u.connected_s} s`,
+                "Wired",
             ]);
         }
         const previous = document.getElementById("diagPrevious");
@@ -153,6 +159,7 @@ export const UIDiagnostics = {
     },
 
     setAvailable(available) {
+        UIControllerTest.setBatteryAvailable(available);
         for (const id of ["diagnosticsControl", "diagnosticsPanel"]) {
             const element = document.getElementById(id);
             if (element) {
