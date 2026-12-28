@@ -69,6 +69,14 @@ export const UIDiagnostics = {
         }
         if (report.build_variant) info.textContent += `. Variant: ${report.build_variant}`;
         if (report.build_date) info.textContent += `. Built (UTC): ${report.build_date}`;
+        if (report.esp32) {
+            const e = report.esp32;
+            if (e.telemetry_available) {
+                info.textContent += `. ESP32: ${e.firmware || "unknown"} (${e.git_commit?.slice(0, 7) || "unknown"}), ${e.connection_state || "unknown"}`;
+            } else {
+                info.textContent += ". ESP32 telemetry unavailable";
+            }
+        }
         if (report.last_crash) {
             const k = report.last_crash;
             info.textContent += `. Last crash (${k.when}): ${k.kind}` +
@@ -96,7 +104,9 @@ export const UIDiagnostics = {
         }
         for (const c of controllers) {
             const details = [c.manufacturer, c.bt_chip_vendor && `${c.bt_chip_vendor} chip`,
-                c.firmware && `fw ${c.firmware}`, c.switch_firmware && `fw ${c.switch_firmware}`]
+                c.firmware && `fw ${c.firmware}`, c.switch_firmware && `fw ${c.switch_firmware}`,
+                c.source === "ESP32" && "ESP32", c.state === "link_connected" && "HID not ready",
+                c.battery_pct != null && `battery ${c.battery_pct}%`]
                 .filter(Boolean).join(", ");
             let link = c.link === "LE" && c.le_interval_ms !== undefined
                 ? `LE, ${c.le_interval_ms} ms (latency ${c.le_latency})` : c.link;
@@ -120,7 +130,8 @@ export const UIDiagnostics = {
                 `${c.reports_per_s}`,
                 pct(c.late_reports_pct),
                 pct(c.lost_reports_pct),
-                `${c.max_gap_ms_recent} ms`,
+                c.max_gap_ms_recent != null ? `${c.max_gap_ms_recent} ms` :
+                    c.max_gap_ms_since_connect != null ? `${c.max_gap_ms_since_connect} ms (session)` : "-",
                 signal,
                 `${c.connected_s} s`,
             ]);
