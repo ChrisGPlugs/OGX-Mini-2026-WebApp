@@ -60,6 +60,15 @@ export const UIDiagnostics = {
         const info = document.getElementById("diagInfo");
         info.textContent = `${report.board} (${report.chip}), firmware ${report.firmware} (${report.build}), ` +
             `mode ${report.output_mode}, up ${Math.round(report.uptime_ms / 1000)} s, last reset: ${report.last_reset}`;
+        // Older firmware omits these fields; its existing summary remains valid.
+        if (report.git_commit) {
+            const commit = report.git_commit === "unknown" ? "unknown" : report.git_commit.slice(0, 7);
+            const state = report.git_tree_state && report.git_tree_state !== "clean"
+                ? ` (${report.git_tree_state})` : "";
+            info.textContent += `. Commit: ${commit}${state}`;
+        }
+        if (report.build_variant) info.textContent += `. Variant: ${report.build_variant}`;
+        if (report.build_date) info.textContent += `. Built (UTC): ${report.build_date}`;
         if (report.last_crash) {
             const k = report.last_crash;
             info.textContent += `. Last crash (${k.when}): ${k.kind}` +
