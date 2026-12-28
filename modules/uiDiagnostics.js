@@ -4,6 +4,24 @@
  *  used for playing, before the reboot into Web App mode) and saves a log report (a JSON file) to send when asking for help:
  *  the adapter's report (board, firmware, mode, controllers, recent events) plus the web app's
  *  view of the settings and the browser. */
+// BLE devices may omit their name, especially on the ESP32 bridge.
+// Use only observed VID/PID identities; preserve meaningful advertised names.
+const CONTROLLER_NAMES = Object.freeze({
+    "045e:0b20": "Xbox One S Wireless Controller (1708)",
+    "045e:0b13": "Xbox Series Wireless Controller (1914)",
+    "054c:0ce6": "DualSense Wireless Controller (PS5)",
+});
+
+function controllerDisplayName(controller) {
+    const name = typeof controller.name === "string" ? controller.name.trim() : "";
+    if (name && !/^(?:ESP32 Bluetooth controller|Bluetooth controller|Unknown controller|Unknown)$/i.test(name)) {
+        return name;
+    }
+    const id = value => String(value ?? "").replace(/^0x/i, "").toLowerCase().padStart(4, "0");
+    const key = id(controller.vid) + ":" + id(controller.pid);
+    return CONTROLLER_NAMES[key] || name || "Unknown Bluetooth controller";
+}
+
 export const UIDiagnostics = {
     built: false,
 
@@ -151,7 +169,7 @@ export const UIDiagnostics = {
                 signal += `, ${c.channels_in_use}/${c.channels_total} channels`;
             }
             addRow([
-                `${c.name} (${c.vid}:${c.pid})${details ? ` - ${details}` : ""}`,
+                `${controllerDisplayName(c)} (${c.vid}:${c.pid})${details ? ` - ${details}` : ""}`,
                 link,
                 `${c.reports_per_s}`,
                 pct(c.late_reports_pct),
@@ -189,7 +207,7 @@ export const UIDiagnostics = {
             parts.push(`adapter latency avg ${(l.avg_us / 1000).toFixed(1)} ms, max ${(l.max_us / 1000).toFixed(1)} ms`);
         }
         for (const c of p.controllers || []) {
-            parts.push(`${c.vid}:${c.pid} ${c.link} ${c.reports_per_s}/s, late ${pct(c.late_reports_pct)}, ` +
+            parts.push(`${controllerDisplayName(c)} (${c.vid}:${c.pid}) ${c.link} ${c.reports_per_s}/s, late ${pct(c.late_reports_pct)}, ` +
                 `lost ${pct(c.lost_reports_pct)}, largest gap ${c.max_gap_ms} ms`);
         }
         if (p.wired) {
