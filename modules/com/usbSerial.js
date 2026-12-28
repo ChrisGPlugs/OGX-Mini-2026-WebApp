@@ -368,6 +368,11 @@ export const USB = {
                 max_gamepads: userSettings.maxGamepads,
             }));
             UIDiagnostics.setAvailable(true);
+            // Reuse the serialized diagnostics request; refresh manually if ESP32 is still booting.
+            UIDiagnostics.refresh().catch(error => {
+                UIDiagnostics.showBuild(null);
+                console.warn("Firmware identification unavailable:", error);
+            });
 
             // Capability read only on USB. Old firmware ignores the query;
             // leave its existing controls usable and hide the new section.

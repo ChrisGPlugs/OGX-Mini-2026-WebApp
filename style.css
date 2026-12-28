@@ -311,3 +311,17 @@ select:disabled {
 .rgbCheck { display: block; margin: 12px 0; }
 .rgbActions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 #rgbStatus { min-height: 1.4em; font-size: .9em; }
+
+/* Firmware ID is separate from the collapsible diagnostics panel. */
+.adapterBuildInfo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 12px;
+    margin-bottom: 16px;
+    border: 1px solid #13508d;
+    border-radius: 5px;
+}
+.adapterBuildInfo.hidden { display: none; }
+#adapterBuildDetails { white-space: pre-line; overflow-wrap: anywhere; }

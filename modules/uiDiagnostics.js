@@ -17,6 +17,7 @@ export const UIDiagnostics = {
             this.setStatus("Asking the adapter...");
             const report = await requestFunc();
             if (!report) {
+                this.showBuild(null);
                 this.setStatus("No answer: the adapter's firmware is older than this panel.");
                 return null;
             }
@@ -24,7 +25,9 @@ export const UIDiagnostics = {
             this.setStatus(`Updated ${new Date().toLocaleTimeString()}.`);
             return report;
         };
+        this.refresh = refresh;
         document.getElementById("button-diagRefresh").addEventListener("click", refresh);
+        document.getElementById("button-refreshBuild")?.addEventListener("click", refresh);
         document.getElementById("button-diagReport").addEventListener("click", async () => {
             const report = await refresh();
             const file = {
@@ -56,7 +59,30 @@ export const UIDiagnostics = {
         this.built = true;
     },
 
+    showBuild(report) {
+        const details = document.getElementById("adapterBuildDetails");
+        if (!details) return;
+        const short = sha => sha && sha !== "unknown" ? sha.slice(0, 7) : "unknown";
+        if (!report) {
+            details.textContent = "Firmware identification unavailable. Refresh to retry.";
+            return;
+        }
+        const rp = `${report.chip || "Adapter"}: ${report.firmware || "unknown"} · commit ${short(report.git_commit)}`;
+        const parts = [rp];
+        if (report.esp32) {
+            const e = report.esp32;
+            parts.push(e.telemetry_available
+                ? `ESP32: ${e.firmware || "unknown"} · commit ${short(e.git_commit)}`
+                : "ESP32: waiting for telemetry (refresh to retry)");
+            if (e.telemetry_available && /^[0-9a-f]{40}$/i.test(report.git_commit || "") && /^[0-9a-f]{40}$/i.test(e.git_commit || "")) {
+                parts.push(report.git_commit.toLowerCase() === e.git_commit.toLowerCase() ? "Builds match" : "Builds differ");
+            }
+        }
+        details.textContent = parts.join("\n");
+    },
+
     show(report) {
+        this.showBuild(report);
         const info = document.getElementById("diagInfo");
         info.textContent = `${report.board} (${report.chip}), firmware ${report.firmware} (${report.build}), ` +
             `mode ${report.output_mode}, up ${Math.round(report.uptime_ms / 1000)} s, last reset: ${report.last_reset}`;
@@ -173,7 +199,7 @@ export const UIDiagnostics = {
     },
 
     setAvailable(available) {
-        for (const id of ["diagnosticsControl", "diagnosticsPanel"]) {
+        for (const id of ["diagnosticsControl", "diagnosticsPanel", "adapterBuildInfo"]) {
             const element = document.getElementById(id);
             if (element) {
                 element.classList.toggle("hidden", !available);
