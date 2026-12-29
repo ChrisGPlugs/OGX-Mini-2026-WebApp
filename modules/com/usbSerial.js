@@ -234,7 +234,7 @@ class USBManager {
             case USBManager.#PACKET_ID.SET_GP_IN:
                 const gamepad = new Gamepad();
                 gamepad.setReportFromBytes(bufferIn.subarray(0, dataLen));
-                UI.drawGamepadInput(gamepad, this.#userSettings);
+                UI.drawGamepadInput(gamepad, this.#userSettings, header.playerIdx);
                 break;
 
             case USBManager.#PACKET_ID.GET_DIAGNOSTICS: {

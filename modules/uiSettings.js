@@ -3,6 +3,7 @@ import { JoystickVisualizer } from "./joystick/joystickVisualizer.js";
 import { TriggerSettings } from "./trigger/triggerSettings.js";
 import { TriggerVisualizer } from "./trigger/triggerVisualizer.js";
 import { UserSettings } from "./userSettings.js";
+import { UIControllerTest } from "./uiControllerTest.js";
 
 const SliderSnapThreshold = 0.02;
 
@@ -374,6 +375,7 @@ export const UI = {
     Triggers: new Map(),
 
     init(userSettings) {
+        UIControllerTest.init();
         UserSettings.SIDES.forEach(side => {
             const canvasJoystickBackground = document.getElementById(`canvasJoystickBackground-${side}`);
             const canvasJoystickSettings = document.getElementById(`canvasJoystickSettings-${side}`);
@@ -476,6 +478,7 @@ export const UI = {
     },
 
     toggleConnected(connected) {
+        if (!connected) UIControllerTest.clear();
         const settingsElement = document.getElementById("settingsPanel");
         const connectElement = document.getElementById("connectPanel");
         if (connected) {
@@ -591,7 +594,8 @@ export const UI = {
         }
     },
 
-    drawGamepadInput(gamepad, userSettings) {
+    drawGamepadInput(gamepad, userSettings, playerIdx = userSettings.playerIdx) {
+        if (playerIdx === userSettings.playerIdx) UIControllerTest.draw(gamepad.report, playerIdx);
         const joyVisualizerL = this.Joysticks.get("left").visualizer;
         const joyVisualizerR = this.Joysticks.get("right").visualizer;
         const trigVisualizerL = this.Triggers.get("left").visualizer;

@@ -33,3 +33,10 @@ GitHub Pages. Pull requests never publish.
 Original WebApp by wiredopposite, 2026 fork by MegaCadeDev. RGB WebApp feature
 inspiration and protocol/versioning approach from Felipearmat. Original MIT
 license retained.
+
+## Controller test and battery
+
+The live Controller test panel shows the mapped D-pad, face/shoulder/system buttons, stick clicks and trigger presses. Each control stays marked as tested until Reset checks or a player change. Existing axis visualisers are unchanged. Controls unsupported by a particular controller may remain untested.
+
+Use Refresh battery over USB to read the existing diagnostic report. Controllers that do not provide battery telemetry show Not reported; Bluetooth WebApp connections do not support this USB diagnostic query. No continuous diagnostics requests are made.
+

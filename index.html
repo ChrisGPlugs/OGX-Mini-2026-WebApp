@@ -82,6 +82,20 @@
                 </div>
             </div>
 
+            <section class="controllerTestPanel" aria-label="Controller test">
+                <div class="controllerTestHeader">
+                    <h3>Controller test</h3>
+                    <button type="button" id="button-resetControllerTest">Reset checks</button>
+                </div>
+                <p class="controllerTestHint">Press each control to verify the mapped input received by the adapter. Last received state; stick and trigger axes are in Axis Settings.</p>
+                <div id="controllerTestGrid" class="controllerTestGrid"></div>
+                <p id="controllerTestProgress" class="controllerTestProgress">0/18 observed</p>
+                <div class="controllerBatteryRow">
+                    <div><strong>Controller battery</strong><p id="controllerBatteryStatus" aria-live="polite">Battery readings require USB diagnostics.</p></div>
+                    <button type="button" id="button-refreshBattery" disabled>Refresh battery</button>
+                </div>
+            </section>
+
             <div class="togglePanelControl">
                 <div class="header">
                     <h3>Axis Settings</h3>
@@ -263,7 +277,7 @@
                     it measures: some controllers only report when something changes.</label>
                 <label id="diagInfo"></label>
                 <table class="diagTable">
-                    <thead><tr><th>Controller</th><th>Link</th><th>Reports/s</th><th>Late</th><th>Lost</th><th>Largest gap</th><th>Signal</th><th>Connected</th></tr></thead>
+                    <thead><tr><th>Controller</th><th>Link</th><th>Reports/s</th><th>Late</th><th>Lost</th><th>Largest gap</th><th>Signal</th><th>Connected</th><th>Battery</th></tr></thead>
                     <tbody id="diagControllers"></tbody>
                 </table>
                 <label id="diagPrevious"></label>
