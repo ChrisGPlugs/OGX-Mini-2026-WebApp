@@ -440,3 +440,15 @@ select:disabled {
     .controllerButtonLabel { font-size: .78rem; }
     .controllerStickLabel, .controllerStickValues { font-size: .7rem; }
 }
+
+/* Timed rumble diagnostics, scoped to the controller test panel. */
+.controllerRumblePanel { border-top: 1px solid #e1e4e7; margin-top: 12px; padding-top: 10px; }
+.controllerRumblePanel h4 { margin: 0 0 10px; }
+.controllerRumbleSliders { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%,160px),1fr)); gap: 10px 18px; }
+.controllerRumbleSliders label { display: grid; grid-template-columns: 1fr auto; gap: 6px; font-size: .85rem; align-items: center; }
+.controllerRumbleSliders output { font-weight: 600; font-variant-numeric: tabular-nums; }
+.controllerRumbleSliders input { grid-column: 1 / -1; width: 100%; min-width: 0; margin: 0; accent-color: #0074e8; }
+.controllerRumbleActions { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 12px; font-size: .85rem; }
+.controllerRumbleActions select { width: auto; margin: 0; font: inherit; }
+.controllerRumbleActions button:not(:disabled) { border-color: #0074e8; color: #005cb9; }
+.controllerRumbleActions #button-rumbleStop:not(:disabled) { border-color: #a82624; color: #a82624; }

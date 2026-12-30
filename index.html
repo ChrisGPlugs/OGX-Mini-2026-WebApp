@@ -109,6 +109,26 @@
                     <div><strong>Controller battery</strong><p id="controllerBatteryStatus" aria-live="polite">Battery readings require USB diagnostics.</p></div>
                     <button type="button" id="button-refreshBattery" disabled>Refresh battery</button>
                 </div>
+                <div class="controllerRumblePanel" aria-label="Rumble test">
+                    <h4>Rumble test</h4>
+                    <div class="controllerRumbleSliders">
+                        <label for="rumbleLeftStrength">Left / strong motor <output id="rumbleLeftValue" for="rumbleLeftStrength">50%</output>
+                            <input type="range" id="rumbleLeftStrength" min="0" max="100" step="5" value="50">
+                        </label>
+                        <label for="rumbleRightStrength">Right / weak motor <output id="rumbleRightValue" for="rumbleRightStrength">50%</output>
+                            <input type="range" id="rumbleRightStrength" min="0" max="100" step="5" value="50">
+                        </label>
+                    </div>
+                    <div class="controllerRumbleActions">
+                        <label for="rumbleDuration">Duration</label>
+                        <select id="rumbleDuration"><option value="500">0.5 sec</option><option value="1000" selected>1 sec</option><option value="2000">2 sec</option></select>
+                        <button type="button" id="button-rumbleLeft" disabled>Test left</button>
+                        <button type="button" id="button-rumbleRight" disabled>Test right</button>
+                        <button type="button" id="button-rumbleBoth" disabled>Test both</button>
+                        <button type="button" id="button-rumbleStop" disabled>Stop</button>
+                    </div>
+                    <p id="controllerRumbleStatus" class="controllerTestHint" aria-live="polite">Rumble testing requires a USB connection to a single-player adapter.</p>
+                </div>
             </section>
 
             <div class="togglePanelControl">

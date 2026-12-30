@@ -42,3 +42,7 @@ Choose Generic mapped, Xbox, PlayStation or Nintendo labels, or Auto to use a re
 
 Use Refresh battery over USB to read the existing diagnostic report. Controllers that do not provide battery telemetry show Not reported; Bluetooth WebApp connections do not support this USB diagnostic query. No continuous diagnostics requests are made.
 
+
+### Rumble test
+
+With the WebApp connected by USB and diagnostics confirming a single-player adapter and one connected controller, select left/strong and right/weak motor strengths and a 0.5–2 second duration. Test either motor or both, or press Stop. The first deliberate test checks the inherited SET_GP_OUT (0x81) acknowledgement using a zero-strength command; no motors are activated during that check. The firmware limits the pulse independently of the browser. An acknowledgement confirms command acceptance, not motor operation; verify the vibration physically. Controllers may combine, map differently or lack motors. Older unsupported firmware times out without acknowledgement. Bluetooth settings transport and multi-player adapters are not supported by this tester. No persistent settings are written.

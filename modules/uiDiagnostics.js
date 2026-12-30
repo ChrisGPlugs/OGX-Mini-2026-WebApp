@@ -1,4 +1,5 @@
 import { UIControllerTest, batteryLabel } from "./uiControllerTest.js";
+import { UIRumbleTest } from "./uiRumbleTest.js";
 /*  "Diagnostics" panel (USB). Shows what the adapter measures for
  *  each controller (identity, link, reports per second, late and lost reports, largest gap
  *  between reports, signal and channels in use), the summary of the previous session (the mode
@@ -36,6 +37,7 @@ export const UIDiagnostics = {
             this.setStatus("Asking the adapter...");
             UIControllerTest.batteryLoading();
             const report = await requestFunc();
+            UIRumbleTest.setAdapterReport(report);
             UIControllerTest.showBattery(report ? { ...report, controllers: (report.controllers || []).map(c => ({ ...c, name: controllerDisplayName(c) })) } : null);
             if (!report) {
                 this.showBuild(null);

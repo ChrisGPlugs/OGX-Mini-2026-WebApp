@@ -5,6 +5,7 @@ import { UserSettings } from "../userSettings.js";
 import { UIDiagnostics } from "../uiDiagnostics.js";
 import { RGB } from "../rgbProtocol.js";
 import { initRgbSettings } from "../uiRgbSettings.js";
+import { UIRumbleTest, RUMBLE_COMMAND } from "../uiRumbleTest.js";
 
 class USBManager {
     static #PACKET_LENGTH = Object.freeze(64);
@@ -161,6 +162,13 @@ class USBManager {
             }
             return answer;
         });
+    }
+
+    rumbleRequest(payload) {
+        // Current SET_GP_OUT routing/timeout is single-player only.
+        if (this.#userSettings.maxGamepads !== 1 || UI.getSelectedPlayerIdx() !== 0)
+            return Promise.resolve(null);
+        return this.rgbRequest(RUMBLE_COMMAND, RUMBLE_COMMAND, payload);
     }
 
     async disconnect() {
@@ -362,6 +370,7 @@ export const USB = {
                 await usbManager.saveProfile();
             }, userSettings);
 
+            UIRumbleTest.init(payload => usbManager.rumbleRequest(payload));
             UIDiagnostics.init(() => usbManager.getDiagnostics(), () => ({
                 connection: "USB",
                 device_mode: userSettings.deviceMode,
