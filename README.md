@@ -46,3 +46,14 @@ Use Refresh battery over USB to read the existing diagnostic report. Controllers
 ### Rumble test
 
 With the WebApp connected by USB and diagnostics confirming a single-player adapter and one connected controller, select left/strong and right/weak motor strengths and a 0.5–2 second duration. Test either motor or both, or press Stop. The first deliberate test checks the inherited SET_GP_OUT (0x81) acknowledgement using a zero-strength command; no motors are activated during that check. The firmware limits the pulse independently of the browser. An acknowledgement confirms command acceptance, not motor operation; verify the vibration physically. Controllers may combine, map differently or lack motors. Older unsupported firmware times out without acknowledgement. Bluetooth settings transport and multi-player adapters are not supported by this tester. No persistent settings are written.
+
+## Settings tabs
+
+Once connected, the WebApp has four tabs:
+
+- **Adapter**: output controller type, installed firmware details and NeoPixel settings (where supported).
+- **Profile**: profile selection, reload/defaults, analogue tuning and button mapping.
+- **Testing**: live controller input, observation checks, battery information and bounded rumble tests.
+- **Diagnostics**: USB report statistics, previous session and JSON report export.
+
+The header shows the adapter connection, firmware and controller identity from the last available USB diagnostics report. Refresh firmware information, battery or diagnostics to update it; a tab switch does not send a request, disconnect the adapter or discard settings. The selected gamepad, Save profile & mode and Disconnect controls remain available on every tab. LED settings still have their own explicit save action. Bluetooth WebApp connections retain profile and input testing but do not provide USB-only diagnostic, battery or rumble features.

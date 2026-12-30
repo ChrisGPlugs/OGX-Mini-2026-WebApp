@@ -3,6 +3,7 @@ import { JoystickVisualizer } from "./joystick/joystickVisualizer.js";
 import { TriggerSettings } from "./trigger/triggerSettings.js";
 import { TriggerVisualizer } from "./trigger/triggerVisualizer.js";
 import { UserSettings } from "./userSettings.js";
+import { UITabs } from "./uiTabs.js";
 import { UIControllerTest } from "./uiControllerTest.js";
 
 const SliderSnapThreshold = 0.02;
@@ -375,6 +376,7 @@ export const UI = {
     Triggers: new Map(),
 
     init(userSettings) {
+        UITabs.init();
         UIControllerTest.init();
         UserSettings.SIDES.forEach(side => {
             const canvasJoystickBackground = document.getElementById(`canvasJoystickBackground-${side}`);
@@ -477,7 +479,8 @@ export const UI = {
         }
     },
 
-    toggleConnected(connected) {
+    toggleConnected(connected, transport) {
+        UITabs.setConnected(connected, transport);
         if (!connected) UIControllerTest.clear();
         const settingsElement = document.getElementById("settingsPanel");
         const connectElement = document.getElementById("connectPanel");

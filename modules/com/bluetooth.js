@@ -314,7 +314,7 @@ export const BT = {
             await btManager.getProfileByIdx(userSettings);
             
             UI.updateAll(userSettings);
-            UI.toggleConnected(true);
+            UI.toggleConnected(true, "Bluetooth");
             UI.setSubheaderText("Settings");
 
             UI.addCallbackLoadProfile(async () => {

@@ -358,7 +358,7 @@ export const USB = {
             await usbManager.getProfileByIdx();
 
             UI.updateAll(userSettings);
-            UI.toggleConnected(true);
+            UI.toggleConnected(true, "USB");
             UI.setSubheaderText("Settings");
 
             UI.addCallbackLoadProfile(async () => {

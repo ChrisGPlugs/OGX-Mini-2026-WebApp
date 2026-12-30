@@ -54,83 +54,78 @@
         </div>
 
         <div class="settingsPanel hidden" id="settingsPanel">
+            <div class="adapterSession">
+                <div class="adapterSessionHeading">
+                    <span id="sessionConnection" class="sessionConnection">Connected</span>
+                    <strong id="sessionBoard">Adapter</strong>
+                    <button type="button" class="controlsButton sessionDisconnect" id="button-disconnect">Disconnect</button>
+                </div>
+                <div class="adapterSessionDetails">
+                    <span id="sessionFirmware">Firmware identification pending</span>
+                    <span id="sessionController">Controller information pending</span>
+                </div>
+                <div class="sessionActions">
+                    <div class="sessionSelect"><label for="dropdown-playerIdx">Gamepad</label><select id="dropdown-playerIdx"></select></div>
+                    <button type="button" class="controlsButton sessionSave" id="button-saveProfile">Save profile &amp; mode</button>
+                </div>
+            </div>
+            <div class="settingsTabs" role="tablist" aria-label="Adapter settings">
+                <button type="button" id="tab-adapter" role="tab" aria-controls="panel-adapter" aria-selected="true" tabindex="0">Adapter</button>
+                <button type="button" id="tab-profile" role="tab" aria-controls="panel-profile" aria-selected="false" tabindex="-1">Profile</button>
+                <button type="button" id="tab-testing" role="tab" aria-controls="panel-testing" aria-selected="false" tabindex="-1">Testing</button>
+                <button type="button" id="tab-diagnostics" role="tab" aria-controls="panel-diagnostics" aria-selected="false" tabindex="-1">Diagnostics</button>
+            </div>
+            <section class="settingsTabPanel" id="panel-adapter" role="tabpanel" aria-labelledby="tab-adapter">
+                <div class="tabSetting">
+                    <label for="dropdown-deviceMode">Output controller type</label>
+                    <select id="dropdown-deviceMode"></select>
+                    <p class="tabHint">Use Save profile &amp; mode to apply changes.</p>
+                </div>
             <div id="adapterBuildInfo" class="adapterBuildInfo hidden" aria-live="polite">
                 <strong>Installed firmware</strong>
                 <div id="adapterBuildDetails">Reading firmware identification...</div>
                 <button class="controlsButton" id="button-refreshBuild">Refresh firmware info</button>
             </div>
-            <div class="triPanel">
-                <div class="section">
-                    <div class="header">
-                        <h3>Device Mode</h3>
-                    </div>
-                    <div class="dropDown">
-                        <select id="dropdown-deviceMode"></select>
-                    </div>
+            <section id="rgbPanel" class="rgbPanel hidden" aria-labelledby="rgbTitle">
+                <div class="separator"></div>
+                <h3 id="rgbTitle">Status LED Settings</h3>
+                <p id="rgbDevice" class="rgbDevice"></p>
+                <label class="rgbCheck"><input type="checkbox" id="rgbEnabled"> Enable RGB status LED</label>
+                <div class="rgbRow"><label for="rgbColour">Status colour</label>
+                    <div><input type="color" id="rgbColour" value="#0000ff">
+                    <input type="text" maxlength="7" id="rgbHex" aria-label="RGB hex colour" value="#0000ff"></div>
                 </div>
-                <div class="section">
-                    <div class="header">
-                        <h3>Gamepads</h3>
-                    </div>
-                    <div class="dropDown">
-                        <select id="dropdown-playerIdx"></select>
-                    </div>
+                <div class="rgbRow"><label for="rgbConnected">Connected brightness</label>
+                    <div><input type="range" id="rgbConnected" min="1" max="100" value="25"> <output id="rgbConnectedValue">25%</output></div>
                 </div>
-                <div class="section">
-                    <h3>Profile</h3>
-                    <select id="dropdown-profileId"></select>
+                <div class="rgbRow"><label for="rgbSearch">Search brightness</label>
+                    <div><input type="range" id="rgbSearch" min="1" max="100" value="50"> <output id="rgbSearchValue">50%</output></div>
                 </div>
-            </div>
-
-            <section class="controllerTestPanel" aria-label="Controller test">
-                <div class="controllerTestHeader">
-                    <h3>Controller test</h3>
-                    <button type="button" id="button-resetControllerTest">Reset checks</button>
+                <label class="rgbCheck"><input type="checkbox" id="rgbHeartbeat"> Enable reduced-activity heartbeat</label>
+                <div class="rgbRow"><label for="rgbIdle">Heartbeat brightness</label>
+                    <div><input type="range" id="rgbIdle" min="1" max="25" value="5"> <output id="rgbIdleValue">5%</output></div>
                 </div>
-                <p class="controllerTestHint">Test the mapped input received by the adapter. Labels are a positional guide; custom mappings may differ.</p>
-                <div class="controllerProfileRow">
-                    <label for="controllerLayoutProfile">Button labels</label>
-                    <select id="controllerLayoutProfile">
-                        <option value="auto">Auto (USB diagnostics)</option>
-                        <option value="mapped">Generic mapped</option>
-                        <option value="xbox">Xbox</option>
-                        <option value="playstation">PlayStation</option>
-                        <option value="nintendo">Nintendo</option>
-                    </select>
-                    <span id="controllerLayoutStatus" class="controllerTestHint">Generic mapped</span>
+                <div class="rgbRow"><label for="rgbInterval">Heartbeat interval (seconds)</label>
+                    <input type="number" id="rgbInterval" min="1" max="10" step="1" value="3">
                 </div>
-                <div id="controllerTestGrid" class="controllerTestGrid" aria-label="Mapped controller controls"></div>
-                <div class="controllerTestSummary">
-                    <p id="controllerTestProgress" class="controllerTestProgress">0/18 observed</p>
-                    <div class="controllerLegend"><span class="legendPressed">Pressed</span><span class="legendTested">Observed</span></div>
-                    <span id="controllerInputStatus" class="controllerTestHint">Waiting for input</span>
+                <div class="rgbActions">
+                    <button class="controlsButton" id="rgbPreview">Preview</button>
+                    <button class="controlsButton" id="rgbSave">Save LED settings</button>
+                    <button class="controlsButton" id="rgbReload">Reload</button>
+                    <button class="controlsButton" id="rgbDefaults">Load defaults</button>
                 </div>
-                <div class="controllerBatteryRow">
-                    <div><strong>Controller battery</strong><p id="controllerBatteryStatus" aria-live="polite">Battery readings require USB diagnostics.</p></div>
-                    <button type="button" id="button-refreshBattery" disabled>Refresh battery</button>
-                </div>
-                <div class="controllerRumblePanel" aria-label="Rumble test">
-                    <h4>Rumble test</h4>
-                    <div class="controllerRumbleSliders">
-                        <label for="rumbleLeftStrength">Left / strong motor <output id="rumbleLeftValue" for="rumbleLeftStrength">50%</output>
-                            <input type="range" id="rumbleLeftStrength" min="0" max="100" step="5" value="50">
-                        </label>
-                        <label for="rumbleRightStrength">Right / weak motor <output id="rumbleRightValue" for="rumbleRightStrength">50%</output>
-                            <input type="range" id="rumbleRightStrength" min="0" max="100" step="5" value="50">
-                        </label>
-                    </div>
-                    <div class="controllerRumbleActions">
-                        <label for="rumbleDuration">Duration</label>
-                        <select id="rumbleDuration"><option value="500">0.5 sec</option><option value="1000" selected>1 sec</option><option value="2000">2 sec</option></select>
-                        <button type="button" id="button-rumbleLeft" disabled>Test left</button>
-                        <button type="button" id="button-rumbleRight" disabled>Test right</button>
-                        <button type="button" id="button-rumbleBoth" disabled>Test both</button>
-                        <button type="button" id="button-rumbleStop" disabled>Stop</button>
-                    </div>
-                    <p id="controllerRumbleStatus" class="controllerTestHint" aria-live="polite">Rumble testing requires a USB connection to a single-player adapter.</p>
-                </div>
+                <p id="rgbStatus" role="status" aria-live="polite">Changes are not persisted until you save.</p>
             </section>
 
+            </section>
+            <section class="settingsTabPanel" id="panel-profile" role="tabpanel" aria-labelledby="tab-profile" hidden>
+                <div class="profileTabControls">
+                    <div class="tabSetting"><label for="dropdown-profileId">Profile</label><select id="dropdown-profileId"></select></div>
+                    <div class="profileTabActions">
+                        <button class="controlsButton" id="button-reloadProfile">Reload Profile</button>
+                        <button class="controlsButton" id="button-loadDefaults">Load Defaults</button>
+                    </div>
+                </div>
             <div class="togglePanelControl">
                 <div class="header">
                     <h3>Axis Settings</h3>
@@ -267,37 +262,60 @@
                 </div>
             </div>
 
-            <section id="rgbPanel" class="rgbPanel hidden" aria-labelledby="rgbTitle">
-                <div class="separator"></div>
-                <h3 id="rgbTitle">Status LED Settings</h3>
-                <p id="rgbDevice" class="rgbDevice"></p>
-                <label class="rgbCheck"><input type="checkbox" id="rgbEnabled"> Enable RGB status LED</label>
-                <div class="rgbRow"><label for="rgbColour">Status colour</label>
-                    <div><input type="color" id="rgbColour" value="#0000ff">
-                    <input type="text" maxlength="7" id="rgbHex" aria-label="RGB hex colour" value="#0000ff"></div>
+            </section>
+            <section class="settingsTabPanel" id="panel-testing" role="tabpanel" aria-labelledby="tab-testing" hidden>
+            <section class="controllerTestPanel" aria-label="Controller test">
+                <div class="controllerTestHeader">
+                    <h3>Controller test</h3>
+                    <button type="button" id="button-resetControllerTest">Reset checks</button>
                 </div>
-                <div class="rgbRow"><label for="rgbConnected">Connected brightness</label>
-                    <div><input type="range" id="rgbConnected" min="1" max="100" value="25"> <output id="rgbConnectedValue">25%</output></div>
+                <p class="controllerTestHint">Test the mapped input received by the adapter. Labels are a positional guide; custom mappings may differ.</p>
+                <div class="controllerProfileRow">
+                    <label for="controllerLayoutProfile">Button labels</label>
+                    <select id="controllerLayoutProfile">
+                        <option value="auto">Auto (USB diagnostics)</option>
+                        <option value="mapped">Generic mapped</option>
+                        <option value="xbox">Xbox</option>
+                        <option value="playstation">PlayStation</option>
+                        <option value="nintendo">Nintendo</option>
+                    </select>
+                    <span id="controllerLayoutStatus" class="controllerTestHint">Generic mapped</span>
                 </div>
-                <div class="rgbRow"><label for="rgbSearch">Search brightness</label>
-                    <div><input type="range" id="rgbSearch" min="1" max="100" value="50"> <output id="rgbSearchValue">50%</output></div>
+                <div id="controllerTestGrid" class="controllerTestGrid" aria-label="Mapped controller controls"></div>
+                <div class="controllerTestSummary">
+                    <p id="controllerTestProgress" class="controllerTestProgress">0/18 observed</p>
+                    <div class="controllerLegend"><span class="legendPressed">Pressed</span><span class="legendTested">Observed</span></div>
+                    <span id="controllerInputStatus" class="controllerTestHint">Waiting for input</span>
                 </div>
-                <label class="rgbCheck"><input type="checkbox" id="rgbHeartbeat"> Enable reduced-activity heartbeat</label>
-                <div class="rgbRow"><label for="rgbIdle">Heartbeat brightness</label>
-                    <div><input type="range" id="rgbIdle" min="1" max="25" value="5"> <output id="rgbIdleValue">5%</output></div>
+                <div class="controllerBatteryRow">
+                    <div><strong>Controller battery</strong><p id="controllerBatteryStatus" aria-live="polite">Battery readings require USB diagnostics.</p></div>
+                    <button type="button" id="button-refreshBattery" disabled>Refresh battery</button>
                 </div>
-                <div class="rgbRow"><label for="rgbInterval">Heartbeat interval (seconds)</label>
-                    <input type="number" id="rgbInterval" min="1" max="10" step="1" value="3">
+                <div class="controllerRumblePanel" aria-label="Rumble test">
+                    <h4>Rumble test</h4>
+                    <div class="controllerRumbleSliders">
+                        <label for="rumbleLeftStrength">Left / strong motor <output id="rumbleLeftValue" for="rumbleLeftStrength">50%</output>
+                            <input type="range" id="rumbleLeftStrength" min="0" max="100" step="5" value="50">
+                        </label>
+                        <label for="rumbleRightStrength">Right / weak motor <output id="rumbleRightValue" for="rumbleRightStrength">50%</output>
+                            <input type="range" id="rumbleRightStrength" min="0" max="100" step="5" value="50">
+                        </label>
+                    </div>
+                    <div class="controllerRumbleActions">
+                        <label for="rumbleDuration">Duration</label>
+                        <select id="rumbleDuration"><option value="500">0.5 sec</option><option value="1000" selected>1 sec</option><option value="2000">2 sec</option></select>
+                        <button type="button" id="button-rumbleLeft" disabled>Test left</button>
+                        <button type="button" id="button-rumbleRight" disabled>Test right</button>
+                        <button type="button" id="button-rumbleBoth" disabled>Test both</button>
+                        <button type="button" id="button-rumbleStop" disabled>Stop</button>
+                    </div>
+                    <p id="controllerRumbleStatus" class="controllerTestHint" aria-live="polite">Rumble testing requires a USB connection to a single-player adapter.</p>
                 </div>
-                <div class="rgbActions">
-                    <button class="controlsButton" id="rgbPreview">Preview</button>
-                    <button class="controlsButton" id="rgbSave">Save LED settings</button>
-                    <button class="controlsButton" id="rgbReload">Reload</button>
-                    <button class="controlsButton" id="rgbDefaults">Load defaults</button>
-                </div>
-                <p id="rgbStatus" role="status" aria-live="polite">Changes are not persisted until you save.</p>
             </section>
 
+            </section>
+            <section class="settingsTabPanel" id="panel-diagnostics" role="tabpanel" aria-labelledby="tab-diagnostics" hidden>
+                <p id="diagnosticsUnavailable" class="tabHint" hidden>Connect via USB to access firmware diagnostics and export reports.</p>
             <div class="togglePanelControl hidden" id="diagnosticsControl">
                 <div class="header">
                     <h3>Diagnostics</h3>
@@ -311,10 +329,12 @@
                 <label>What the adapter measures for each controller (Bluetooth and USB). Keep moving the sticks while
                     it measures: some controllers only report when something changes.</label>
                 <label id="diagInfo"></label>
+                <div class="diagTableScroll">
                 <table class="diagTable">
                     <thead><tr><th>Controller</th><th>Link</th><th>Reports/s</th><th>Late</th><th>Lost</th><th>Largest gap</th><th>Signal</th><th>Connected</th><th>Battery</th></tr></thead>
                     <tbody id="diagControllers"></tbody>
                 </table>
+                </div>
                 <label id="diagPrevious"></label>
                 <div class="diagnosticsControls">
                     <button class="controlsButton" id="button-diagRefresh">Refresh</button>
@@ -323,12 +343,7 @@
                 </div>
             </div>
 
-            <div class="controlsPanel">
-                <button class="controlsButton" id="button-saveProfile">Save Profile</button>
-                <button class="controlsButton" id="button-reloadProfile">Reload Profile</button>
-                <button class="controlsButton" id="button-loadDefaults">Load Defaults</button>
-                <button class="controlsButton" id="button-disconnect">Disconnect</button>
-            </div>
+            </section>
         </div>
     </div>
     <script type="module" src="index.js"></script>

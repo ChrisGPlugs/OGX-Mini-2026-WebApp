@@ -1,4 +1,5 @@
 import { UIControllerTest, batteryLabel } from "./uiControllerTest.js";
+import { UITabs } from "./uiTabs.js";
 import { UIRumbleTest } from "./uiRumbleTest.js";
 /*  "Diagnostics" panel (USB). Shows what the adapter measures for
  *  each controller (identity, link, reports per second, late and lost reports, largest gap
@@ -84,6 +85,10 @@ export const UIDiagnostics = {
     },
 
     showBuild(report) {
+        UITabs.showReport(report, [
+            ...(report?.controllers || []).map(controllerDisplayName),
+            ...(report?.wired_controllers || []).map(c => `USB ${c.vid}:${c.pid}`),
+        ]);
         const details = document.getElementById("adapterBuildDetails");
         if (!details) return;
         const short = sha => sha && sha !== "unknown" ? sha.slice(0, 7) : "unknown";

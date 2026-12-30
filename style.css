@@ -452,3 +452,91 @@ select:disabled {
 .controllerRumbleActions select { width: auto; margin: 0; font: inherit; }
 .controllerRumbleActions button:not(:disabled) { border-color: #0074e8; color: #005cb9; }
 .controllerRumbleActions #button-rumbleStop:not(:disabled) { border-color: #a82624; color: #a82624; }
+
+/* Connected workspace: keep controls mounted while changing tabs. */
+.adapterSession {
+    border: 1px solid #dce3eb;
+    border-radius: 8px;
+    padding: 14px;
+    background: #f6f8fb;
+}
+.adapterSessionHeading, .sessionActions, .profileTabControls, .profileTabActions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.adapterSessionHeading strong { overflow-wrap: anywhere; }
+.sessionConnection {
+    font-size: .82rem;
+    font-weight: 600;
+    color: #12613c;
+    background: #e0f1e8;
+    padding: 4px 8px;
+    border-radius: 5px;
+}
+.sessionDisconnect { margin-left: auto; }
+.adapterSessionDetails {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: .85rem;
+    color: #4d5d6d;
+    margin: 10px 0;
+    overflow-wrap: anywhere;
+}
+.sessionActions { justify-content: space-between; align-items: end; }
+.sessionSelect, .tabSetting { display: grid; gap: 4px; min-width: 0; }
+.sessionSelect { min-width: 120px; }
+.sessionSelect label, .tabSetting label { font-weight: 600; font-size: .9rem; }
+.sessionSelect select, .tabSetting select { font: inherit; margin: 0; }
+.adapterSession button, .profileTabActions button {
+    border: 1px solid #c5d0db;
+    border-radius: 5px;
+    padding: 8px 12px;
+    background: white;
+    color: #263c51;
+    cursor: pointer;
+    font: inherit;
+    font-size: .85rem;
+}
+.adapterSession .sessionSave { background: #0766cb; color: white; border-color: #0766cb; }
+.settingsTabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 15px 0 18px;
+    border-bottom: 1px solid #d0d9e3;
+    gap: 3px;
+}
+.settingsTabs button {
+    font: inherit;
+    font-weight: 600;
+    color: #4d5d6d;
+    background: transparent;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    padding: 12px 4px;
+    cursor: pointer;
+}
+.settingsTabs button[aria-selected="true"] {
+    color: #075fb9;
+    border-bottom-color: #075fb9;
+    background: #edf5ff;
+    border-radius: 5px 5px 0 0;
+}
+.settingsTabs button:focus-visible, .adapterSession button:focus-visible {
+    outline: 2px solid #075fb9;
+    outline-offset: 2px;
+}
+.settingsTabPanel[hidden], #diagnosticsUnavailable[hidden] { display: none !important; }
+.tabSetting { max-width: 320px; margin-bottom: 12px; }
+.tabHint { font-size: .85rem; color: #526273; margin: 4px 0 10px; }
+.profileTabControls { align-items: end; justify-content: space-between; margin-bottom: 12px; }
+.profileTabControls .tabSetting { flex: 1; min-width: 140px; margin: 0; }
+.diagTableScroll { overflow-x: auto; }
+@media (max-width: 540px) {
+    .settingsTabs button { font-size: .85rem; }
+    .adapterSessionHeading { align-items: flex-start; }
+    .sessionDisconnect { margin-left: 0; }
+    .adapterSession { padding: 10px; }
+}
