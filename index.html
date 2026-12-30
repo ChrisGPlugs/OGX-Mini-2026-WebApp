@@ -87,9 +87,24 @@
                     <h3>Controller test</h3>
                     <button type="button" id="button-resetControllerTest">Reset checks</button>
                 </div>
-                <p class="controllerTestHint">Press each control to verify the mapped input received by the adapter. Last received state; stick and trigger axes are in Axis Settings.</p>
-                <div id="controllerTestGrid" class="controllerTestGrid"></div>
-                <p id="controllerTestProgress" class="controllerTestProgress">0/18 observed</p>
+                <p class="controllerTestHint">Test the mapped input received by the adapter. Labels are a positional guide; custom mappings may differ.</p>
+                <div class="controllerProfileRow">
+                    <label for="controllerLayoutProfile">Button labels</label>
+                    <select id="controllerLayoutProfile">
+                        <option value="auto">Auto (USB diagnostics)</option>
+                        <option value="mapped">Generic mapped</option>
+                        <option value="xbox">Xbox</option>
+                        <option value="playstation">PlayStation</option>
+                        <option value="nintendo">Nintendo</option>
+                    </select>
+                    <span id="controllerLayoutStatus" class="controllerTestHint">Generic mapped</span>
+                </div>
+                <div id="controllerTestGrid" class="controllerTestGrid" aria-label="Mapped controller controls"></div>
+                <div class="controllerTestSummary">
+                    <p id="controllerTestProgress" class="controllerTestProgress">0/18 observed</p>
+                    <div class="controllerLegend"><span class="legendPressed">Pressed</span><span class="legendTested">Observed</span></div>
+                    <span id="controllerInputStatus" class="controllerTestHint">Waiting for input</span>
+                </div>
                 <div class="controllerBatteryRow">
                     <div><strong>Controller battery</strong><p id="controllerBatteryStatus" aria-live="polite">Battery readings require USB diagnostics.</p></div>
                     <button type="button" id="button-refreshBattery" disabled>Refresh battery</button>

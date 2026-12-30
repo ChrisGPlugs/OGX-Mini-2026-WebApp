@@ -325,19 +325,118 @@ select:disabled {
 }
 .adapterBuildInfo.hidden { display: none; }
 #adapterBuildDetails { white-space: pre-line; overflow-wrap: anywhere; }
-/* Controller tester — uses the existing settings page palette. */
-.controllerTestPanel { border: 1px solid #d8dce0; border-radius: 6px; padding: 14px; margin: 16px 0; }
+/* Controller tester — positional guide for the mapped gamepad protocol. */
+.controllerTestPanel { border: 1px solid #d8dce0; border-radius: 8px; padding: 14px; margin: 16px 0; }
 .controllerTestHeader, .controllerBatteryRow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
 .controllerTestHeader h3 { margin: 0; }
 .controllerTestHint, .controllerTestProgress, #controllerBatteryStatus { margin: 8px 0; font-size: .85rem; color: #495057; }
-.controllerTestGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(76px, 1fr)); gap: 6px; }
-.controllerTestTile { background: #f4f5f6; border: 1px solid #d8dce0; border-radius: 4px; padding: 6px; min-height: 38px; text-align: center; display: flex; flex-direction: column; justify-content: center; gap: 2px; }
-.controllerTestTile small { font-size: .72rem; color: #495057; }
-.controllerTestTile.tested { background: #e9f5ed; border-color: #70b183; }
-.controllerTestTile.pressed { background: #007bff; color: #fff; border-color: #0069d9; }
+.controllerProfileRow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 0 12px; font-size: .85rem; }
+.controllerProfileRow select { width: auto; max-width: 100%; min-width: 0; margin: 0; font: inherit; padding: 5px; }
+.controllerProfileRow .controllerTestHint { margin: 0; }
+.controllerTestGrid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, .95fr) minmax(0, 1fr);
+    grid-template-areas: "shoulderL . shoulderR" "dpad system faces" "stickL . stickR";
+    align-items: start;
+    gap: 16px 12px;
+    border: 1px solid #d8dce0;
+    background: #f4f6f8;
+    border-radius: 22px 22px 38px 38px;
+    padding: 16px;
+}
+.controllerShoulder { display: grid; gap: 5px; }
+.controllerShoulderLeft { grid-area: shoulderL; }
+.controllerShoulderRight { grid-area: shoulderR; }
+.controllerDpad { grid-area: dpad; }
+.controllerFaces { grid-area: faces; }
+.controllerSystem { grid-area: system; }
+.controllerStickLeft { grid-area: stickL; }
+.controllerStickRight { grid-area: stickR; }
+.controllerTestTile {
+    box-sizing: border-box;
+    background: #fff;
+    border: 1px solid #cbd3dc;
+    border-radius: 8px;
+    padding: 6px;
+    min-height: 36px;
+    min-width: 0;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 3px;
+    color: #263649;
+    overflow-wrap: anywhere;
+}
+.controllerButtonLabel { font-size: .86rem; line-height: 1.15; }
+.controllerButtonState { font-size: .72rem; color: #5b6570; }
+.controllerTestTile.tested { background: #e6f6eb; border-color: #70b183; box-shadow: inset 0 0 0 1px #70b183; }
+.controllerTestTile.pressed { background: #0074e8; color: #fff; border-color: #005cb9; box-shadow: inset 0 0 0 1px #005cb9; }
 .controllerTestTile.pressed small { color: #fff; }
+.controllerTrigger { display: grid; grid-template-columns: 1fr auto; align-items: center; text-align: left; padding: 9px; gap: 5px 6px; }
+.controllerTrigger .controllerButtonState { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.controllerTriggerTrack { grid-column: 1 / -1; border-radius: 4px; height: 9px; overflow: hidden; background: #dce4ec; border: 1px solid #aab8c7; }
+.controllerTriggerFill { height: 100%; width: 0; background: #0074e8; }
+.controllerTrigger.pressed .controllerTriggerFill { background: #fff; }
+.controllerTrigger.pressed .controllerTriggerTrack { background: #0458a6; border-color: #ffffff91; }
+.controllerAxisValue { font-size: .8rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.controllerBumper { min-height: 32px; padding: 4px; border-radius: 9px; }
+.controllerGroupLabel { text-align: center; font-size: .76rem; color: #495057; margin: 0 0 9px; font-weight: 600; }
+.controllerCross { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(3, auto); grid-template-areas: ". up ." "left . right" ". down ."; gap: 3px; max-width: 152px; margin: auto; }
+.controllerCross .controllerCompactButton { aspect-ratio: 1; min-height: 0; padding: 2px; border-radius: 8px; }
+.controllerCross .controllerButtonLabel { font-size: clamp(.85rem, 3vw, 1.2rem); }
+.controllerFaces .controllerCompactButton { border-radius: 50%; }
+.controllerCompactButton .controllerButtonState { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.controllerSystemButtons { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 5px; }
+.controllerSystemButtons .controllerTestTile { min-height: 45px; padding: 4px; }
+.controllerSystemButtons .controllerButtonLabel { font-size: .77rem; }
+.controllerStick {
+    position: relative;
+    padding: 10px 6px 8px;
+    max-width: 180px;
+    width: 100%;
+    justify-self: center;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6px 4px;
+}
+.controllerStickLabel { grid-column: 1; grid-row: 1; text-align: left; font-size: .8rem; font-weight: 600; }
+.controllerStick > .controllerButtonLabel { grid-column: 2; grid-row: 1; text-align: right; }
+.controllerStick .controllerButtonState { grid-column: 1 / -1; grid-row: 4; }
+.controllerStickPlot {
+    position: relative;
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: min(100%, 100px);
+    aspect-ratio: 1;
+    border: 1px solid #aab8c7;
+    border-radius: 16%;
+    background: radial-gradient(circle, transparent 46%, #c5d0db 47%, transparent 49%),
+       linear-gradient(transparent 49%, #c5d0db 49%, #c5d0db 51%, transparent 51%),
+       linear-gradient(90deg, transparent 49%, #c5d0db 49%, #c5d0db 51%, transparent 51%), #f8fafc;
+}
+.controllerStickPlot.unavailable { opacity: .55; }
+.controllerStickPlot.unavailable .controllerStickDot { opacity: 0; }
+.controllerStickDot { position: absolute; width: 12px; height: 12px; border-radius: 50%; background: #0074e8; border: 1px solid white; left: 50%; top: 50%; transform: translate(-50%, -50%); box-shadow: 0 0 0 1px #005cb9; }
+.controllerStickValues { grid-column: 1 / -1; font-size: .75rem; font-variant-numeric: tabular-nums; white-space: normal; }
+.controllerTestSummary { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin: 6px 0; }
+.controllerLegend { display: flex; gap: 10px; font-size: .76rem; color: #495057; }
+.controllerLegend span::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 4px; border-radius: 3px; vertical-align: -1px; }
+.controllerLegend .legendPressed::before { background: #0074e8; }
+.controllerLegend .legendTested::before { background: #e6f6eb; border: 1px solid #70b183; box-sizing: border-box; }
 .controllerBatteryRow { border-top: 1px solid #e1e4e7; padding-top: 10px; }
 .controllerBatteryRow p { margin-bottom: 0; }
 .controllerTestPanel button { border: 1px solid #b7bfc8; border-radius: 4px; padding: 6px 10px; background: #fff; color: #212529; cursor: pointer; }
 .controllerTestPanel button:disabled { opacity: .5; cursor: not-allowed; }
-
+@media (max-width: 560px) {
+    .controllerTestPanel { padding: 8px; }
+    .controllerTestGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-areas: "shoulderL shoulderR" "dpad faces" "stickL stickR" "system system";
+        padding: 10px 8px; gap: 12px 8px;
+    }
+    .controllerSystemButtons { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .controllerButtonLabel { font-size: .78rem; }
+    .controllerStickLabel, .controllerStickValues { font-size: .7rem; }
+}

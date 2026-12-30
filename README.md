@@ -36,7 +36,9 @@ license retained.
 
 ## Controller test and battery
 
-The live Controller test panel shows the mapped D-pad, face/shoulder/system buttons, stick clicks and trigger presses. Each control stays marked as tested until Reset checks or a player change. Existing axis visualisers are unchanged. Controls unsupported by a particular controller may remain untested.
+The live Controller test panel arranges the mapped D-pad in a cross, face buttons in a diamond, triggers and bumpers above each side, system buttons in the centre and both stick plots below. Trigger percentages and stick X/Y positions update from the same pad reports, with the original button-press threshold and 18-control observation count. Pressed controls are blue; observed controls stay green until Reset checks, a player change, adapter disconnect or a controller change detected by USB diagnostics. The last received input is shown (a quiet controller is not necessarily disconnected). Existing axis setting visualisers are unchanged.
+
+Choose Generic mapped, Xbox, PlayStation or Nintendo labels, or Auto to use a recognized controller from the last USB diagnostics report. Use Refresh battery or firmware info after switching controllers to update automatic labels; unknown/ambiguous controllers use the generic layout. Layout labels are a positional guide to mapped input, not raw hardware button identities; custom mappings can differ. Controls unsupported by a controller may remain unobserved. Additional physical buttons beyond the mapped Misc bit are not exposed by the existing report format.
 
 Use Refresh battery over USB to read the existing diagnostic report. Controllers that do not provide battery telemetry show Not reported; Bluetooth WebApp connections do not support this USB diagnostic query. No continuous diagnostics requests are made.
 
